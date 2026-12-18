@@ -1,27 +1,17 @@
 import 'package:flutter/material.dart';
 
+import 'data/app_database.dart';
+import 'data/repositories/inventory_repository.dart';
 import 'ui/inventory_home_page.dart';
+import 'view_models/inventory_view_model.dart';
 
-void main() {
-  runApp(const InventoryIPV());
-}
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class InventoryIPV extends StatelessWidget {
-  const InventoryIPV({super.key});
+  final database = await AppDatabase.open();
+  final repository = InventoryRepository(database);
+  final viewModel = InventoryViewModel(repository);
+  await viewModel.load();
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'IPV de tienda',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        inputDecorationTheme: const InputDecorationTheme(
-          border: OutlineInputBorder(),
-        ),
-      ),
-      home: const InventoryHomePage(),
-    );
-  }
+  runApp(InventoryApp(viewModel: viewModel));
 }

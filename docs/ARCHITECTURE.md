@@ -4,52 +4,83 @@
 A Flutter desktop app ("IPV de tienda") for quick inventory counts: products,
 prices, costs, entries, sales and losses. Two tabs: **IPV** and **Ajustes**.
 
-## Layers (MVVM)
+## Layers (MVVM + Repository)
 
 ```
 lib/
-├── main.dart                      # MaterialApp, theme, root widget
+├── main.dart                      # Bootstrap: DB → repository → view model
+├── data/
+│   ├── app_database.dart          # SQLite (sqflite_common_ffi) + schema
+│   └── repositories/
+│       └── inventory_repository.dart  # CRUD + settings
 ├── models/
-│   └── product_entry.dart         # Immutable domain model + copyWith
+│   ├── product_entry.dart         # Producto + Existencia calculada
+│   ├── expense_entry.dart         # Gasto (importe + explicación)
+│   └── write_off_entry.dart       # Baja justificada (unidades + motivo)
 ├── view_models/
-│   └── inventory_view_model.dart  # ChangeNotifier: state + commands
+│   └── inventory_view_model.dart  # ChangeNotifier: estado + comandos
 └── ui/
-    └── inventory_home_page.dart   # Tabs, DataTable, dialog, settings
+    ├── inventory_home_page.dart   # Tabs, tema, carga/error
+    ├── tabs/
+    │   ├── ipv_tab.dart           # Tabla de inventario
+    │   └── settings_tab.dart      # Tablas de gastos y ajustes
+    ├── dialogs/
+    │   ├── product_dialog.dart
+    │   ├── expense_dialog.dart
+    │   └── write_off_dialog.dart
+    ├── themes/app_themes.dart     # Tema claro y oscuro (Material 3)
+    └── widgets/numeric_field.dart # Campo numérico con filtrado + validación
 ```
 
-### Model — `ProductEntry`
-Immutable value object: `name`, `price`, `cost`, `entries`, `sales`, `losses`.
-Computed `stock => entries - sales - losses`. `copyWith` supports partial edits.
+### Model
+- `ProductEntry`: `name`, `price`, `cost`, `entries`, `sales`, `losses`.
+  `stock => entries - sales - losses`.
+- `ExpenseEntry`: `description` (obligatoria), `amount`, `createdAt`.
+- `WriteOffEntry`: `productId`, `productName`, `units`, `unitCost`, `reason`,
+  `createdAt`. `total => units * unitCost`.
+
+### Data — `AppDatabase` + `InventoryRepository`
+- SQLite embebido vía `sqflite_common_ffi` (funciona en Linux/Windows/macOS).
+- Fichero `ipv.sqlite` en el directorio de soporte de la aplicación.
+- Tablas: `products`, `expenses`, `write_offs`, `settings` (clave/valor).
+- `write_offs.product_id` referencia `products(id)` con `ON DELETE CASCADE`.
+- El repositorio es la única fuente de verdad; el ViewModel no habla SQL.
 
 ### ViewModel — `InventoryViewModel` (ChangeNotifier)
-- State: `_products`, `_currencyCode`, `_defaultPrice`, `_defaultCost`.
-- Commands: `addProduct`, `updateProduct`, `removeProduct`, `adjustProduct`
-  (quick counts), `setCurrency`, `setProductDefaults`.
-- Formatting: `formatMoney(value)` and `currencySymbol` honour the selected currency.
-- No repository/service layer: the app is offline and in-memory by design
-  (see `docs/DB_DESIGN.md`).
+- Carga asíncrona (`load()`) de productos, gastos, ajustes y ajustes de app.
+- Comandos de escritura: `addProduct`, `updateProduct`, `deleteProduct`,
+  `adjustProduct`, `addExpense`, `deleteExpense`, `addWriteOff`,
+  `deleteWriteOff`, `setThemeMode`, `setCurrency`, `setProductDefaults`.
+- Al registrar una baja justificada: se copia el **costo del producto del IPV**
+  y se descuentan las unidades de `losses` (la Existencia baja). Al borrar la
+  baja, las unidades se devuelven.
+- `materialThemeMode` traduce el modo de tema a `ThemeMode` de Flutter.
 
-### View — `InventoryHomePage`
-- `DefaultTabController` with 2 tabs; the whole body is rebuilt through a
-  `ListenableBuilder` on the ViewModel.
-- **IPV tab**: heading + `Añadir producto` button + horizontal-scrollable
-  `DataTable` with columns Producto, Precio, Costo, Entradas, Ventas, Bajas,
-  Existencia, Acciones. The table shows its header even when there are no rows.
-- **Product dialog** (`_ProductDialog`, Stateful): owns and disposes its own
-  `TextEditingController`s, so it cannot outlive them.
-- **Settings tab** (`_SettingsTab`, Stateful): `Dinero` (currency dropdown) and
-  `Productos` (default price/cost) cards, each with a short explanation, plus a
-  "Cómo funciona el IPV" note.
+### View
+- `InventoryApp` → `MaterialApp` con `theme`/`darkTheme`/`themeMode` reaccionado
+  a los cambios del ViewModel (modo nocturno con el botón de la AppBar).
+- **IPV**: `DataTable` con Producto, Precio, Costo, Entradas, Ventas, Bajas,
+  Existencia, Acciones. Encabezados siempre visibles aunque no haya filas.
+  Acciones rápidas por fila: entrada (+1), venta (+1), editar, eliminar.
+- **Ajustes**: dos tarjetas con tablas.
+  1. **Gastos** → Importe, Explicación, Fecha. Total acumulado en la cabecera.
+  2. **Ajustes de productos** → Producto, Unidades, Costo unitario (copiado
+     del IPV), Total, Explicación, Fecha. Total acumulado en la cabecera.
 
-## Data Flow
-User action → ViewModel command → `notifyListeners()` → `ListenableBuilder`
-rebuild → table/settings reflect the new state.
+### Campos numéricos
+`NumericField` centraliza el control:
+- `FilteringTextInputFormatter` con regex → solo dígitos y un separador
+  (`,` o `.`); sin letras ni símbolos.
+- `LengthLimitingTextInputFormatter` (9 caracteres enteros, 14 decimales).
+- `validateNumeric` → mensajes en claro: vacío, no numérico, negativo, más de
+  2 decimales, o entero cuando no se permite decimal.
+- `parseNumeric` / `parseNumericInt` normalizan coma y punto.
 
 ## Tech Stack
 - Flutter SDK 3.47.9 stable / Dart 3.13.7
-- Material 3, seed color `Colors.indigo`
-- `cupertino_icons` (icons only), `flutter_lints` (dev)
+- Material 3, color semilla `Colors.indigo`, temas claro y oscuro
+- `sqflite_common_ffi` + `sqlite3_flutter_libs` + `path` + `path_provider`
+- `cupertino_icons` (iconos), `flutter_lints` (dev)
 
 ## Hardware
-Desktop-first (GTK 3). Runs on Linux via `flutter build linux --release`
-(binary at `build/linux/x64/release/bundle/app`).
+Desktop-first (GTK 3). Binario: `build/linux/x64/release/bundle/app`.

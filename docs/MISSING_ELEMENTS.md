@@ -1,13 +1,15 @@
 # Missing Elements (by priority)
 
-- [ ] **Persistencia**: los datos viven solo en memoria; al cerrar la app se
-      pierden. Implementar `shared_preferences` o SQLite.
-- [ ] **Exportación**: CSV/Excel del inventario actual.
-- [ ] **Búsqueda y orden**: filtrar por nombre y ordenar columnas.
+- [ ] **Selector de moneda en la UI**: la capa de datos ya lo soporta
+      (`InventoryViewModel.setCurrency`), pero no hay control visible.
 - [ ] **Deshacer**: deshacer los conteos rápidos por fila.
-- [ ] **Multi-almacén / multi-tienda**: separar inventarios por sucursal.
+- [ ] **Exportación**: CSV/Excel del inventario, gastos y ajustes.
+- [ ] **Búsqueda y orden**: filtrar por nombre y ordenar columnas.
 - [ ] **Margen de ganancia**: mostrar `(precio - costo) / precio` por producto.
 - [ ] **Alertas de stock mínimo**: umbral configurable por producto.
+- [ ] **Historial**: consultar y auditar bajas justificadas por fecha.
+- [ ] **Multi-almacén / multi-tienda**: separar inventarios por sucursal.
+- [ ] **Copia de seguridad**: exportar/importar el fichero `ipv.sqlite`.
 - [ ] **`docs/API.md`**: aún no hay API programática pública.
 - [ ] **CI**: workflow de GitHub Actions para `dart analyze` + `flutter test`.
 - [ ] **Internacionalización**: los textos están en español hardcodeados.

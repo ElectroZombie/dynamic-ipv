@@ -1,30 +1,52 @@
-# Data Model (in-memory)
+# Data Model (SQLite)
 
-No hay base de datos. El estado vive en `InventoryViewModel` durante la sesión.
+Base de datos embebida: `ipv.sqlite`, en el directorio de soporte de la
+aplicación. Implementación: `sqflite_common_ffi` (funciona en escritorio).
 
-## ProductEntry (`lib/models/product_entry.dart`)
+## `products`
 
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `name` | `String` | Nombre del producto |
-| `price` | `double` | Precio de venta por unidad |
-| `cost` | `double` | Costo por unidad |
-| `entries` | `int` | Unidades que entraron |
-| `sales` | `int` | Unidades vendidas |
-| `losses` | `int` | Bajas (pérdidas, roturas, devoluciones) |
-| `stock` (derived) | `int` | `entries - sales - losses` |
+| Columna | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| `id` | INTEGER | PK AUTOINCREMENT | Identificador |
+| `name` | TEXT | NOT NULL | Nombre del producto |
+| `price` | REAL | NOT NULL DEFAULT 0 | Precio de venta por unidad |
+| `cost` | REAL | NOT NULL DEFAULT 0 | Costo por unidad |
+| `entries` | INTEGER | NOT NULL DEFAULT 0 | Unidades que entraron |
+| `sales` | INTEGER | NOT NULL DEFAULT 0 | Unidades vendidas |
+| `losses` | INTEGER | NOT NULL DEFAULT 0 | Unidades dadas de baja |
 
-## InventoryViewModel (`lib/view_models/inventory_view_model.dart`)
+Existencia (no se almacena, se calcula): `entries - sales - losses`.
 
-| Estado | Tipo | Por defecto |
-|---|---|---|
-| `products` | `List<ProductEntry>` | vacío |
-| `currencyCode` | `String` | `'EUR'` |
-| `defaultPrice` | `double` | `0` |
-| `defaultCost` | `double` | `0` |
+## `expenses` — gastos
 
-Monedas soportadas: `EUR` (€), `USD` (US$), `MXN` (MX$), `CUP` (CUP$).
+| Columna | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| `id` | INTEGER | PK AUTOINCREMENT | Identificador |
+| `description` | TEXT | NOT NULL | Explicación obligatoria del gasto |
+| `amount` | REAL | NOT NULL DEFAULT 0 | Importe del gasto |
+| `created_at` | TEXT | NOT NULL | Fecha ISO-8601 |
+
+## `write_offs` — bajas justificadas
+
+| Columna | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| `id` | INTEGER | PK AUTOINCREMENT | Identificador |
+| `product_id` | INTEGER | NOT NULL, FK → `products(id)` ON DELETE CASCADE | Producto ajustado |
+| `product_name` | TEXT | NOT NULL | Copia del nombre (sobrevive al borrado del producto) |
+| `units` | INTEGER | NOT NULL DEFAULT 1 | Unidades que se ajustan |
+| `unit_cost` | REAL | NOT NULL DEFAULT 0 | Costo unitario copiado del IPV |
+| `total` | REAL | NOT NULL DEFAULT 0 | `units * unit_cost` |
+| `reason` | TEXT | NOT NULL | Explicación obligatoria de la baja |
+| `created_at` | TEXT | NOT NULL | Fecha ISO-8601 |
+
+## `settings` — clave/valor
+
+| Columna | Tipo | Restricción | Descripción |
+|---|---|---|---|
+| `key` | TEXT | PK | `theme_mode`, `currency_code`, `default_price`, `default_cost` |
+| `value` | TEXT | NOT NULL | Valor serializado |
 
 ## Relaciones
-- Un ViewModel posee N `ProductEntry`.
-- No hay relaciones 1:1 ni entidades normalizadas todavía.
+- Un producto (1) → N bajas justificadas. Al borrar el producto, sus bajas se
+  borran en cascada.
+- Los gastos son independientes de los productos (no tienen FK).

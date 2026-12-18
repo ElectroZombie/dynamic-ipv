@@ -9,59 +9,93 @@ flutter run            # development
 flutter build linux --release   # binary at build/linux/x64/release/bundle/app
 ```
 
+Los datos se guardan en una base de datos SQLite pequeña (`ipv.sqlite`) en el
+directorio de soporte de la aplicación. **No se pierde nada al cerrar la app.**
+
 ## Usage
 
-The app opens with two tabs.
+Dos pestañas: **IPV** e **Ajustes**. El botón de la luna ☾/sol ☀ en la barra
+superior cambia entre **modo diurno** y **modo nocturno** (el tema se guarda).
 
 ### Tab 1 — IPV
 
-A table of your inventory. The columns are always visible, even with no
-products yet:
+Tabla de inventario. Las columnas se muestran siempre, aunque no haya
+productos:
 
-| Column | Meaning |
+| Columna | Significado |
 |---|---|
-| Producto | Name of the item |
-| Precio | Selling price per unit |
-| Costo | Cost per unit |
-| Entradas | Units that entered the inventory |
-| Ventas | Units sold |
-| Bajas | Units lost, broken or returned |
-| Existencia | Entries − Sales − Losses |
+| Producto | Nombre del artículo |
+| Precio | Precio de venta por unidad |
+| Costo | Costo por unidad |
+| Entradas | Unidades que entraron |
+| Ventas | Unidades vendidas |
+| Bajas | Unidades dadas de baja (justificadas en Ajustes) |
+| Existencia | Entradas − Ventas − Bajas |
 
-- **Añadir producto** opens a form for Nombre, Precio unitario, Costo unitario,
-  Entradas, Ventas and Bajas. Press **Guardar** to add the row.
-- Each row has quick buttons:
-  - ➕ **Registrar entrada** — adds 1 to Entradas.
-  - ➖ **Registrar venta** — adds 1 to Ventas.
-  - ⚠ **Registrar baja** — adds 1 to Bajas.
-  - ✏️ **Editar** — reopens the form with the current values.
-  - 🗑️ **Eliminar** — deletes the row.
-- A negative Existencia is shown in red.
+- **Añadir producto** abre un formulario con Nombre, Precio unitario, Costo
+  unitario, Entradas, Ventas y Bajas. **Guardar** añade la fila.
+- Acciones rápidas por fila:
+  - ➕ **Registrar entrada** — suma 1 a Entradas.
+  - ➖ **Registrar venta** — suma 1 a Ventas.
+  - ✏️ **Editar** — reabre el formulario con los valores actuales.
+  - 🗑️ **Eliminar** — borra la fila.
+- Una Existencia negativa se muestra en rojo.
+- Los campos numéricos **no aceptan letras**: solo dígitos y un separador
+  (coma o punto). Si el valor es incorrecto, el formulario avisa y no guarda.
 
 ### Tab 2 — Ajustes
 
-Two sections plus a short guide:
+Dos tablas:
 
-- **Dinero** — choose the currency (EUR, USD, MXN, CUP). It is applied to every
-  price and cost in the IPV table.
-- **Productos** — set the default price and default cost. These values are
-  pre-filled in the "Añadir producto" form and can still be changed per product.
-  Press **Guardar valores por defecto** to apply them.
-- **Cómo funciona el IPV** — reminder: Existencia = Entradas − Ventas − Bajas.
+**1. Gastos** — dinero que se pone de gasto.
+
+| Columna | Significado |
+|---|---|
+| Importe | Cuánto dinero se gastó |
+| Explicación | Por qué se gastó (obligatoria) |
+| Fecha | Cuándo se registró |
+
+- **Añadir gasto** abre un formulario con Importe y Explicación del gasto. La
+  explicación es obligatoria: sin ella no se puede guardar.
+- La cabecera muestra el **total** de todos los gastos.
+
+**2. Ajustes de productos** — productos que se dan de baja justificados.
+
+| Columna | Significado |
+|---|---|
+| Producto | Producto que se ajusta |
+| Unidades | Cuántas unidades se dan de baja |
+| Costo unitario | **Se toma automáticamente del producto en la pestaña IPV** |
+| Total | Unidades × Costo unitario |
+| Explicación | Por qué se da de baja (obligatoria) |
+| Fecha | Cuándo se registró |
+
+- **Añadir ajuste** abre un formulario con el selector de producto, las
+  unidades y la explicación. Al elegir el producto, el **costo unitario se
+  rellena solo** con el costo que tiene en el IPV, y se muestra el total.
+- Al guardar el ajuste, esas unidades **se descuentan de las Bajas** del
+  producto en el IPV, por lo que la Existencia baja automáticamente.
+- Al borrar un ajuste, las unidades **se devuelven** al producto.
+- La cabecera muestra el **total** del dinero ajustado.
 
 ## FAQ
 
-**Why is the table empty?** No products have been registered yet. Use
-**Añadir producto**.
+**¿Por qué no puedo escribir letras en el precio?** Los campos numéricos están
+controlados a propósito: solo admiten dígitos y un separador decimal, y se
+validan antes de guardar. Usa el campo de texto normal para las explicaciones.
 
-**Do the values persist when I close the app?** No. Data is kept in memory for
-the current session only.
+**¿Se guarda todo al cerrar?** Sí. Productos, gastos, ajustes y el tema se
+guardan en SQLite.
 
-**Can I change the currency later?** Yes, in Ajustes → Dinero. Already recorded
-prices are re-formatted with the new symbol.
+**¿Puedo cambiar la moneda?** El selector de moneda está en
+`Ajustes → Dinero`... *(no implementado todavía; la moneda actual es EUR)*.
+
+**¿Cómo encuentro la base de datos?** En Linux:
+`~/.local/share/<app>/ipv.sqlite`.
 
 ## Troubleshooting
 
-- If the app does not start, run it from the `app/` directory and make sure a
-  display is available (`echo $DISPLAY`).
-- The window may open behind other windows; use the taskbar to bring it forward.
+- Si la app no arranca, ejecútala desde el directorio `app/` y comprueba que
+  hay sesión gráfica (`echo $DISPLAY`).
+- La ventana puede abrirse detrás de otras: usa la barra de tareas.
+- Si la base se corrompe, bórrala (`ipv.sqlite`) y la app la recrea vacía.
