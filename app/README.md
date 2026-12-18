@@ -1,17 +1,35 @@
 # app
 
-A new Flutter project.
+Flutter desktop app — **IPV de tienda**: quick inventory counts for shop
+dependents (productos, precios, costos, entradas, ventas, bajas).
 
-## Getting Started
+Two tabs: **IPV** (inventory table, always shows its columns even when empty)
+and **Ajustes** (money + product defaults with a short explanation).
 
-This project is a starting point for a Flutter application.
+## Run
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter run                              # debug
+flutter build linux --release            # release binary
+./build/linux/x64/release/bundle/app     # run the release binary
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Verify
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+dart analyze     # expect: No issues found!
+flutter test     # expect: All tests passed!
+```
+
+## Layout
+
+```
+lib/
+├── main.dart                      # MaterialApp + theme
+├── models/product_entry.dart      # Immutable model
+├── view_models/inventory_view_model.dart
+└── ui/inventory_home_page.dart    # Tabs, DataTable, dialog, settings
+```
+
+Full documentation lives in [`../docs/`](../docs/README.md).

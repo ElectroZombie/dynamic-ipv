@@ -1,30 +1,60 @@
-# app
+# Developer Entry Point — IPV de tienda
 
-A new Flutter project — an interactive inventory IPV for store dependents.
+Flutter desktop app for quick inventory counts (productos, precios, costos,
+entradas, ventas, bajas) aimed at shop dependents.
+
+## Project layout
+
+```
+IPV/
+├── app/                # Flutter project
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── models/product_entry.dart
+│   │   ├── view_models/inventory_view_model.dart
+│   │   └── ui/inventory_home_page.dart
+│   └── test/widget_test.dart
+├── docs/               # Canonical documentation (this folder)
+└── graphify-out/       # Project map (graph.json)
+```
 
 ## Setup
 
-1. Open a terminal in `/run/media/blame/HOME/PROJECTS/PERSONAL/IPV/app`.
-2. Run `flutter run` to launch the app.
-3. The home page shows "You have pushed the button this many times: 0" and an **Add Product** button.
+```bash
+cd app
+flutter pub get
+```
 
 ## Build & Run
 
-- **Build**: `flutter build app.app` (or `flutter pub publish --non-interactive -d .` after removing `publish_to: 'none'`).
-- **Run**: `flutter run`.
+```bash
+flutter run                              # debug
+flutter build linux --release            # release binary
+./build/linux/x64/release/bundle/app     # run the release binary
+```
 
-## Features
+## Verify
 
-- Add products (name, quantity, price, cost, sales, loss) via the floating action button.
-- List stored products in a scrollable list.
-- Counter tracks how many times the add button has been pressed.
+```bash
+dart analyze     # expect: No issues found!
+flutter test     # expect: All tests passed!
+```
 
-## Where's everything?
+## Docs
 
-- Source code: `app/lib/main.dart`
-- Dependencies: `pubspec.yaml`, `pubspec.lock`
-- Git repo: `.git`
+| Doc | Purpose |
+|---|---|
+| [GUIDELINES.md](GUIDELINES.md) | End-user guide (install, usage, FAQ) |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Layers, components, data flow |
+| [TODO.md](TODO.md) | Roadmap and status |
+| [MISSING_ELEMENTS.md](MISSING_ELEMENTS.md) | Known gaps by priority |
+| [AUDIT.md](AUDIT.md) | Security/dependency audit |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Workflow and conventions |
+| [DB_DESIGN.md](DB_DESIGN.md) | Data model (in-memory for now) |
+| [STYLES.md](STYLES.md) | Visual style rules |
+| [AGENTS.md](AGENTS.md) | Agent instructions |
 
----
+## License
 
-*ElectroZombie basics: load the skill at the start of every request.*
+Internal project. Flutter SDK is Apache-2.0; `cupertino_icons` is MIT.
+Attribution requirements apply to redistributed binaries — see `docs/AUDIT.md`.

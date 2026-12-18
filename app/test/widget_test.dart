@@ -1,30 +1,77 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:app/main.dart';
+import 'package:app/models/product_entry.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('stock is entries minus sales and losses', () {
+    const product = ProductEntry(
+      name: 'Arroz',
+      price: 2.5,
+      cost: 1.5,
+      entries: 10,
+      sales: 2,
+      losses: 1,
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(product.stock, 7);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('IPV table shows its columns even when empty', (tester) async {
+    await tester.pumpWidget(const InventoryIPV());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Producto'), findsOneWidget);
+    expect(find.text('Precio'), findsOneWidget);
+    expect(find.text('Costo'), findsOneWidget);
+    expect(find.text('Entradas'), findsOneWidget);
+    expect(find.text('Ventas'), findsOneWidget);
+    expect(find.text('Bajas'), findsOneWidget);
+    expect(find.text('Existencia'), findsOneWidget);
+    expect(find.textContaining('cantidad de botones'), findsNothing);
+  });
+
+  testWidgets('Settings tab explains money and product settings', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const InventoryIPV());
+
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ajustes de dinero y productos'), findsOneWidget);
+    expect(find.text('Dinero'), findsOneWidget);
+    expect(find.text('Productos'), findsOneWidget);
+    expect(find.text('Moneda'), findsOneWidget);
+  });
+
+  testWidgets('adds a product and shows it in the table', (tester) async {
+    await tester.pumpWidget(const InventoryIPV());
+
+    await tester.tap(find.text('Añadir producto'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Nombre del producto'),
+      'Arroz',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Precio unitario'),
+      '2.50',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Costo unitario'),
+      '1.50',
+    );
+    await tester.enterText(find.widgetWithText(TextField, 'Entradas'), '10');
+    await tester.enterText(find.widgetWithText(TextField, 'Ventas'), '2');
+    await tester.enterText(find.widgetWithText(TextField, 'Bajas'), '1');
+
+    await tester.tap(find.text('Guardar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Arroz'), findsOneWidget);
+    expect(find.text('€ 2.50'), findsOneWidget);
+    expect(find.text('7'), findsOneWidget);
   });
 }

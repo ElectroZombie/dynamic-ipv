@@ -1,0 +1,4 @@
+# graphify cache (regenerable)
+graphify-out/cache/ast/
+graphify-out/.graphify_build.json
+graphify-out/.graphify_analysis.json

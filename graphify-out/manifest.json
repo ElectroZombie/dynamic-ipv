@@ -1,0 +1,215 @@
+{
+  "app/analysis_options.yaml": {
+    "mtime": 1797314639.202817,
+    "seen": 1797428187.2144487,
+    "ast_hash": "fdfe9ebc9dd8cfb3ddb637e388266802",
+    "semantic_hash": "fdfe9ebc9dd8cfb3ddb637e388266802"
+  },
+  "app/android/app/build.gradle.kts": {
+    "mtime": 1797314639.076817,
+    "seen": 1797428187.2145953,
+    "ast_hash": "aa48b39d16e769e1b07c3188c6391fed",
+    "semantic_hash": "aa48b39d16e769e1b07c3188c6391fed"
+  },
+  "app/android/app/src/main/kotlin/com/example/app/MainActivity.kt": {
+    "mtime": 1797314639.073817,
+    "seen": 1797428187.2146845,
+    "ast_hash": "0078a9ee48cf4551c7b87954f5909ac1",
+    "semantic_hash": "0078a9ee48cf4551c7b87954f5909ac1"
+  },
+  "app/android/build.gradle.kts": {
+    "mtime": 1797314639.064817,
+    "seen": 1797428187.2147944,
+    "ast_hash": "f11f360aed44d4f6871b398346af14f0",
+    "semantic_hash": "f11f360aed44d4f6871b398346af14f0"
+  },
+  "app/android/settings.gradle.kts": {
+    "mtime": 1797314639.153817,
+    "seen": 1797428187.2148647,
+    "ast_hash": "67a2bc8728c5df57688a38831602605d",
+    "semantic_hash": "67a2bc8728c5df57688a38831602605d"
+  },
+  "app/ios/Runner/AppDelegate.swift": {
+    "mtime": 1797314639.1754563,
+    "seen": 1797428187.2149312,
+    "ast_hash": "2bd8469f2a4b701ff582f6574e58b13c",
+    "semantic_hash": "2bd8469f2a4b701ff582f6574e58b13c"
+  },
+  "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1797314639.1671703,
+    "seen": 1797428187.2150028,
+    "ast_hash": "c3cdf9688b604d14f2e76a8287e16167",
+    "semantic_hash": "c3cdf9688b604d14f2e76a8287e16167",
+    "ast_empty": true
+  },
+  "app/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": {
+    "mtime": 1797314639.1639762,
+    "seen": 1797428187.215008,
+    "ast_hash": "770f4f65e02ca2fc57f46f4f4148d15d",
+    "semantic_hash": "770f4f65e02ca2fc57f46f4f4148d15d",
+    "ast_empty": true
+  },
+  "app/ios/Runner/Runner-Bridging-Header.h": {
+    "mtime": 1797314639.1741583,
+    "seen": 1797428187.2150116,
+    "ast_hash": "e07862ac930ed4d8479185d52c6cc66d",
+    "semantic_hash": "e07862ac930ed4d8479185d52c6cc66d"
+  },
+  "app/ios/Runner/SceneDelegate.swift": {
+    "mtime": 1797314639.176863,
+    "seen": 1797428187.2150843,
+    "ast_hash": "748d701e783e68faf618c00464257a19",
+    "semantic_hash": "748d701e783e68faf618c00464257a19"
+  },
+  "app/ios/RunnerTests/RunnerTests.swift": {
+    "mtime": 1797314639.1809824,
+    "seen": 1797428187.215155,
+    "ast_hash": "a225a382d14d7b16b6f602a5c1d49331",
+    "semantic_hash": "a225a382d14d7b16b6f602a5c1d49331"
+  },
+  "app/lib/main.dart": {
+    "mtime": 1797424834.0638676,
+    "seen": 1797428187.215228,
+    "ast_hash": "0d7a7f3503ff13c8a86bf234fd938fa5",
+    "semantic_hash": "0d7a7f3503ff13c8a86bf234fd938fa5"
+  },
+  "app/linux/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1797314719.7268116,
+    "seen": 1797428187.215295,
+    "ast_hash": "d07afe003d5837167bdd357d593f20a0",
+    "semantic_hash": "d07afe003d5837167bdd357d593f20a0"
+  },
+  "app/linux/flutter/generated_plugin_registrant.h": {
+    "mtime": 1797314719.7250595,
+    "seen": 1797428187.2153647,
+    "ast_hash": "d295462c9da9f7fef22dc86c34492318",
+    "semantic_hash": "d295462c9da9f7fef22dc86c34492318"
+  },
+  "app/linux/runner/main.cc": {
+    "mtime": 1797314639.151686,
+    "seen": 1797428187.2154334,
+    "ast_hash": "0643b8609698e96b3abd63c210361a87",
+    "semantic_hash": "0643b8609698e96b3abd63c210361a87"
+  },
+  "app/linux/runner/my_application.cc": {
+    "mtime": 1797314639.1518168,
+    "seen": 1797428187.2155128,
+    "ast_hash": "4d2f89a677f8a55147e2aff9b7959716",
+    "semantic_hash": "4d2f89a677f8a55147e2aff9b7959716"
+  },
+  "app/linux/runner/my_application.h": {
+    "mtime": 1797314639.1512468,
+    "seen": 1797428187.2155848,
+    "ast_hash": "326a85d68857137fdfe8698a0c071baf",
+    "semantic_hash": "326a85d68857137fdfe8698a0c071baf"
+  },
+  "app/macos/Flutter/GeneratedPluginRegistrant.swift": {
+    "mtime": 1797314719.7399206,
+    "seen": 1797428187.215654,
+    "ast_hash": "c840bc53b61279c2fb631741134c2ed7",
+    "semantic_hash": "c840bc53b61279c2fb631741134c2ed7"
+  },
+  "app/macos/Runner/AppDelegate.swift": {
+    "mtime": 1797314639.1133366,
+    "seen": 1797428187.2157245,
+    "ast_hash": "2a7411ae3e7c6715525b94b6f8d2e80b",
+    "semantic_hash": "2a7411ae3e7c6715525b94b6f8d2e80b"
+  },
+  "app/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1797314639.105066,
+    "seen": 1797428187.2157924,
+    "ast_hash": "5bd47c3ef1d1a261037c87fb3ddb9cfd",
+    "semantic_hash": "5bd47c3ef1d1a261037c87fb3ddb9cfd",
+    "ast_empty": true
+  },
+  "app/macos/Runner/MainFlutterWindow.swift": {
+    "mtime": 1797314639.112922,
+    "seen": 1797428187.2157965,
+    "ast_hash": "4a747b1f256d62a2bbb79bd976891eb5",
+    "semantic_hash": "4a747b1f256d62a2bbb79bd976891eb5"
+  },
+  "app/macos/RunnerTests/RunnerTests.swift": {
+    "mtime": 1797314639.119817,
+    "seen": 1797428187.2158644,
+    "ast_hash": "97d3a20fd20a063c192e886d1822b4a8",
+    "semantic_hash": "97d3a20fd20a063c192e886d1822b4a8"
+  },
+  "app/pubspec.yaml": {
+    "mtime": 1797314639.204817,
+    "seen": 1797428187.2159312,
+    "ast_hash": "7ae43fbf892c973c0fe7ec69a1204fbd",
+    "semantic_hash": "7ae43fbf892c973c0fe7ec69a1204fbd"
+  },
+  "app/test/widget_test.dart": {
+    "mtime": 1797424687.632877,
+    "seen": 1797428187.2159882,
+    "ast_hash": "d9ca2b3ffb1d086bedfc32f52aafa06c",
+    "semantic_hash": "d9ca2b3ffb1d086bedfc32f52aafa06c"
+  },
+  "app/web/manifest.json": {
+    "mtime": 1797314639.1918967,
+    "seen": 1797428187.2160497,
+    "ast_hash": "3fc29f9294b755bca0378065b89e216e",
+    "semantic_hash": "3fc29f9294b755bca0378065b89e216e"
+  },
+  "app/windows/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1797314719.7326868,
+    "seen": 1797428187.2161112,
+    "ast_hash": "a8f91348d8d9090f22ec69d597c41e1f",
+    "semantic_hash": "a8f91348d8d9090f22ec69d597c41e1f"
+  },
+  "app/windows/flutter/generated_plugin_registrant.h": {
+    "mtime": 1797314719.7316105,
+    "seen": 1797428187.216177,
+    "ast_hash": "0ea33875f9f8e118f9c2ded03e2e2835",
+    "semantic_hash": "0ea33875f9f8e118f9c2ded03e2e2835"
+  },
+  "app/windows/runner/flutter_window.cpp": {
+    "mtime": 1797314639.143817,
+    "seen": 1797428187.2162411,
+    "ast_hash": "9b92b95a9eecce25e3e9d356688d0cb6",
+    "semantic_hash": "9b92b95a9eecce25e3e9d356688d0cb6"
+  },
+  "app/windows/runner/flutter_window.h": {
+    "mtime": 1797314639.1418889,
+    "seen": 1797428187.2163048,
+    "ast_hash": "79bea736711adda00c49419a39a4a0b4",
+    "semantic_hash": "79bea736711adda00c49419a39a4a0b4"
+  },
+  "app/windows/runner/main.cpp": {
+    "mtime": 1797314639.1448169,
+    "seen": 1797428187.2163682,
+    "ast_hash": "9a58f41c3f0cef3b1fb36af71bb7d78c",
+    "semantic_hash": "9a58f41c3f0cef3b1fb36af71bb7d78c"
+  },
+  "app/windows/runner/resource.h": {
+    "mtime": 1797314639.1463697,
+    "seen": 1797428187.2164311,
+    "ast_hash": "c8f809a4f8d3f2f625e358fd90f72fee",
+    "semantic_hash": "c8f809a4f8d3f2f625e358fd90f72fee"
+  },
+  "app/windows/runner/utils.cpp": {
+    "mtime": 1797314639.1479607,
+    "seen": 1797428187.2164943,
+    "ast_hash": "e56aa0d1b2e1b995000d67e8e069b83f",
+    "semantic_hash": "e56aa0d1b2e1b995000d67e8e069b83f"
+  },
+  "app/windows/runner/utils.h": {
+    "mtime": 1797314639.1472003,
+    "seen": 1797428187.2165704,
+    "ast_hash": "c741fb9cddbf3a62f4688b6cca39ddcc",
+    "semantic_hash": "c741fb9cddbf3a62f4688b6cca39ddcc"
+  },
+  "app/windows/runner/win32_window.cpp": {
+    "mtime": 1797314639.142824,
+    "seen": 1797428187.2166362,
+    "ast_hash": "928e86a2be27eca688669dce6c9177d9",
+    "semantic_hash": "928e86a2be27eca688669dce6c9177d9"
+  },
+  "app/windows/runner/win32_window.h": {
+    "mtime": 1797314639.146784,
+    "seen": 1797428187.2167003,
+    "ast_hash": "5a4cf051798d7e6931ee0405a4523c8f",
+    "semantic_hash": "5a4cf051798d7e6931ee0405a4523c8f"
+  }
+}
