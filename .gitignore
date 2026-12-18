@@ -2,3 +2,16 @@
 graphify-out/cache/ast/
 graphify-out/.graphify_build.json
 graphify-out/.graphify_analysis.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+.idea/
+.vscode/
+
+# Runtime data (never commit a user's inventory)
+*.sqlite
+*.sqlite-journal
+*.db

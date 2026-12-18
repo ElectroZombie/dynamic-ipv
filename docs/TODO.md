@@ -20,8 +20,28 @@
         automáticamente del IPV, total, explicación obligatoria, fecha
 - [x] Write-offs reduce the product's `losses` (Existencia baja); deleting the
       write-off gives the units back
-- [x] `dart analyze` clean, full test suite passing
+- [x] `dart analyze` clean, full test suite passing (14/14)
 - [x] `flutter build linux --release` succeeds
+- [x] **MIT License** at the repository root, with third-party attribution
+      documented
+- [x] **Documentación completa**: `docs/` (README, GUIDELINES, ARCHITECTURE,
+      DB_DESIGN, STYLES, AUDIT, TODO, MISSING_ELEMENTS, CONTRIBUTING, AGENTS)
+      + `README.md` de la raíz como portada del repo
+- [x] **Publicación en GitHub**: <https://github.com/ElectroZombie/dynamic-ipv>,
+      rama `main`, tags anotados por hito
+
+## Versioning
+
+Tags semánticos anotados, en la rama `main`:
+
+| Tag | Hito |
+|---|---|
+| `v0.1.0` | Tabla IPV siempre visible + pestañas IPV/Ajustes |
+| `v0.2.0` | Persistencia SQLite, modo nocturno y Ajustes en dos tablas |
+| `v0.3.0` | Documentación completa, licencia MIT y publicación en GitHub |
+
+El siguiente tag (`v0.4.0`) se reservará para el primer conjunto de
+funcionalidades nuevas de la sección *Planned*.
 
 ### Planned
 - [ ] Visual review by the user (manual)
@@ -35,6 +55,8 @@
 - [ ] Multi-almacén / multi-tienda
 - [ ] `docs/API.md` once a programmatic API exists
 - [ ] CI workflow (analyze + test)
+- [ ] Empaquetado de la app (`.deb`, AppImage) para instalar sin Flutter
 
 ### Uncompleted
 - Visual confirmation of the running app is intentionally left to the user.
+- Revocar y rotar el PAT de publicación (ver `docs/AUDIT.md`).

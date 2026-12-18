@@ -48,6 +48,12 @@ flutter build linux --release            # release binary
 ./build/linux/x64/release/bundle/app     # run the release binary
 ```
 
+Clone from the remote:
+
+```bash
+git clone https://github.com/ElectroZombie/dynamic-ipv.git
+```
+
 The database is created automatically at
 `~/.local/share/<app>/ipv.sqlite`.
 
@@ -72,8 +78,22 @@ flutter test     # expect: All tests passed!
 | [STYLES.md](STYLES.md) | Visual style rules (light + dark) |
 | [AGENTS.md](AGENTS.md) | Agent instructions |
 
+## Repository
+
+- Remote: <https://github.com/ElectroZombie/dynamic-ipv>
+- Rama principal: `main`
+- Hitos: tags anotados semánticos (`vX.Y.Z`)
+
+| Tag | Hito |
+|---|---|
+| `v0.1.0` | Tabla IPV siempre visible + pestañas IPV/Ajustes |
+| `v0.2.0` | Persistencia SQLite, modo nocturno y Ajustes en dos tablas |
+| `v0.3.0` | Documentación completa, licencia MIT y publicación en GitHub |
+
 ## License
 
-Internal project. Flutter SDK is Apache-2.0; `cupertino_icons`, `sqlite3` and
-`sqflite_common_ffi` are MIT; `path` and `path_provider` are BSD-3-Clause.
-Attribution requirements apply to redistributed binaries — see `docs/AUDIT.md`.
+El proyecto se distribuye bajo **MIT License** (ver [`LICENSE`](../LICENSE) del
+repo). Los binarios redistribuidos deben incluir los avisos de las dependencias
+de terceros: Flutter SDK (Apache-2.0), `cupertino_icons`, `sqlite3` y
+`sqflite_common_ffi` (MIT), `path`, `path_provider` y `flutter_lints`
+(BSD-3-Clause). Detalle en [AUDIT.md](AUDIT.md).

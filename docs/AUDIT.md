@@ -23,19 +23,35 @@
   costos, gastos). En equipos compartidos, proteger el directorio de soporte.
 
 ## Compliance / Licenses
+- **Proyecto**: MIT License (`LICENSE` en la raíz del repositorio),
+  Copyright (c) 2026 Eric Michel Villavicencio Reyes.
 - Flutter SDK: Apache-2.0.
-- `cupertino_icons`: MIT. `sqflite_common_ffi`/`sqlite3`: MIT.
-  `path`/`path_provider`: BSD-3-Clause. `flutter_lints`: BSD-3-Clause.
-- Sin conflictos de licencias conocidos. Atribución documentada en
-  `docs/README.md` y `docs/GUIDELINES.md`.
+- `cupertino_icons`: MIT. `sqflite_common_ffi`/`sqlite3`/`sqlite3_flutter_libs`: MIT.
+  `path`/`path_provider`/`flutter_lints`: BSD-3-Clause.
+- Sin conflictos de licencias conocidos. La atribución obligatoria está
+  documentada en `docs/README.md`, `docs/CONTRIBUTING.md` y la raíz
+  `README.md`; los avisos de terceros deben acompañar a cualquier binario
+  redistribuido.
+
+## Repository Publication
+- El proyecto se publica en <https://github.com/ElectroZombie/dynamic-ipv>,
+  rama `main`, con tags anotados por hito (`v0.1.0`, `v0.2.0`, `v0.3.0`).
+- El `.gitignore` raíz excluye `*.sqlite`, `*.db` y artefactos de compilación:
+  ningún dato de inventario del desarrollador se versiona.
+- **Pendiente para el responsable**: el personal access token (PAT) usado para
+  publicar se comparten en texto plano durante la sesión. Revócalo y emite uno
+  nuevo con alcance mínimo (`repo` sobre este repositorio) una vez finishes la
+  publicación; no lo guardes en `.git/config` ni en el shell.
 
 ## Findings
 - `dart analyze`: **No issues found** (0 errores, 0 warnings, 0 infos).
-- `flutter test`: suite completa pasando (validación numérica, persistencia,
-  write-offs, gastos, tema y widget tests).
+- `flutter test`: **14/14 tests en verde** (validación numérica, persistencia,
+  write-offs con coste del IPV, devolución de unidades, gastos, tema y widget
+  tests).
 - `flutter build linux --release`: correcto.
 - Riesgo residual: `sqlite3` enlaza con la librería SQLite del sistema en
   Linux; conviene mantenerla actualizada en el sistema.
+- Riesgo residual: el fichero `ipv.sqlite` no está cifrado (ver *Data Privacy*).
 
 ## Next Audit
 - Al añadir exportación a CSV, exportación de red o cualquier dependencia

@@ -4,6 +4,9 @@
 A Flutter desktop app ("IPV de tienda") for quick inventory counts: products,
 prices, costs, entries, sales and losses. Two tabs: **IPV** and **Ajustes**.
 
+Repository: <https://github.com/ElectroZombie/dynamic-ipv> (branch `main`).
+The structure below mirrors the project map in `graphify-out/graph.json`.
+
 ## Layers (MVVM + Repository)
 
 ```

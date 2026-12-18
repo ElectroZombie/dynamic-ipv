@@ -1,9 +1,13 @@
 # End User Guide — IPV de tienda
 
+App de escritorio para contar inventario en una tienda. Código abierto bajo
+licencia MIT: <https://github.com/ElectroZombie/dynamic-ipv>.
+
 ## Install / Run
 
 ```bash
-cd app
+git clone https://github.com/ElectroZombie/dynamic-ipv.git
+cd dynamic-ipv/app
 flutter pub get
 flutter run            # development
 flutter build linux --release   # binary at build/linux/x64/release/bundle/app
@@ -11,6 +15,7 @@ flutter build linux --release   # binary at build/linux/x64/release/bundle/app
 
 Los datos se guardan en una base de datos SQLite pequeña (`ipv.sqlite`) en el
 directorio de soporte de la aplicación. **No se pierde nada al cerrar la app.**
+Para empezar de cero, borra ese fichero: la app recrea la base vacía.
 
 ## Usage
 

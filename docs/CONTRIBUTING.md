@@ -5,6 +5,15 @@
 2. Break the work into the smallest verifiable steps; commit each step.
 3. Keep the project map fresh: `/home/blame/.local/bin/graphify . --code-only`.
 4. Commit using the user's global git identity (`blame <blame@local>`).
+5. Branch from `main`; `master` is not used in this project.
+6. Tag each completed milestone with an annotated semantic tag
+   (`vX.Y.Z`, message descriptive) and push the tag with the branch.
+7. Push with an askpass helper so the personal access token never lands in
+   `.git/config` or in a shell command line:
+
+   ```bash
+   GIT_ASKPASS=/path/to/askpass.sh GIT_TERMINAL_PROMPT=0 git push origin main --tags
+   ```
 
 ## Architecture rules
 - MVVM + Repository: `models/` (immutable data), `data/` (SQLite + repository),
@@ -46,3 +55,15 @@ flutter build linux --release
 - `const` constructors/values wherever possible.
 - Keep dependencies minimal: no package unless it is actually used.
 - Update `docs/` after each logical step; each fact has exactly one owner doc.
+
+## License and attribution
+- The project itself is **MIT** (`LICENSE` at the repository root). Contributions
+  are accepted under the same license.
+- Third-party dependencies keep their own licenses and their attribution
+  notices must travel with any redistributed binary:
+  - Apache-2.0 — Flutter SDK (`flutter`, `flutter_test`).
+  - MIT — `cupertino_icons`, `sqlite3`, `sqlite3_flutter_libs`,
+    `sqflite_common_ffi`.
+  - BSD-3-Clause — `path`, `path_provider`, `flutter_lints`.
+- Do not copy code or assets from sources with incompatible terms without
+  recording the origin here and in [AUDIT.md](AUDIT.md).
